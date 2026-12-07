@@ -1,34 +1,45 @@
-# WeChat iPad Login Simulator
+# WeChat iPad Login Tweak
 
-## Project Overview
+This is a jailbreak tweak project for enabling iPad-style login functionality in WeChat on iOS 16.2 with Dopamine.
 
-This project aims to create a simulator for WeChat login functionality on iPad devices,
-specifically designed for jailbroken iOS devices (iPhone 14 Pro Max with Dopamine).
+## Project Structure
 
-## Features
-- Simulate iPad-style WeChat login interface
-- Handle authentication tokens
-- Support for jailbreak-specific modifications
-- Cross-platform compatibility
+- src/ - JavaScript source files (simulator implementation)
+- 	weak/ - Theos tweak files (Logos syntax)
+- .github/workflows/build.yml - GitHub Actions workflow for automatic .deb package building
 
-## System Requirements
-- iPhone 14 Pro Max
-- iOS 16.2
-- Dopamine jailbreak
-- Cydia Substrate or Substitute
+## Building
 
-## Installation
-1. Install required packages
-2. Configure jailbreak environment
-3. Deploy simulator
+To build this project:
 
-## Usage
-1. Launch the simulator
-2. Enter login credentials
-3. Authenticate with WeChat server
+1. **Prerequisites**:
+   - iOS 16.2 jailbroken device with Dopamine
+   - Theos development environment installed
+   - Properly configured SDK for iOS 16.2
+
+2. **Build Process**:
+   `ash
+   cd tweak/
+   make clean
+   make package
+   `
+
+3. **Installation**:
+   - Install the generated .deb file on your jailbroken device
+   - Respring or restart the device
+   - Enable the tweak in Settings → General → Profiles & Device Management
+
+## GitHub Actions
+
+This project includes a GitHub Actions workflow that automatically builds .deb packages when code is pushed to the master branch.
+
+## Important Notes
+
+- This is a simulation project for educational purposes
+- Actual implementation requires WeChat's internal class names from class-dump
+- The actual tweak would need to be signed for distribution
+- Use at your own risk on jailbroken devices
 
 ## License
-MIT License
 
-## Acknowledgements
-This project is for educational purposes only.
+MIT License
