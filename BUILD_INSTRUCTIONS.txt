@@ -1,0 +1,43 @@
+# Creating .deb Package for WeChat iPad Login Tweak
+
+## Prerequisites
+- A jailbroken iOS device with Dopamine
+- Theos development environment installed
+- Properly configured build environment
+
+## Steps to Create the Package
+
+1. **Navigate to your tweak directory:**
+   cd C:\Users\cjq6525\Documents\Codex\2026-12-07\za\wechat_ipad_login\tweak
+
+2. **Build the tweak using Theos:**
+   make clean
+   make package
+
+3. **Alternative manual approach (if Theos is not available):**
+   - Install dpkg-deb tool (requires Linux/WSL environment)
+   - Create directory structure:
+     deb_package/
+     ├── DEBIAN/
+     │   └── control
+     └── Library/
+         └── (tweak files here)
+
+4. **Generate the .deb file:**
+   dpkg-deb --build deb_package wechatiPadLogin_1.0.0_iphoneos-arm64.deb
+
+## Package Structure
+- DEBIAN/control: Package metadata
+- Library/: Contains the actual tweak files
+- All files should be properly owned by root:wheel (uid/gid 0)
+
+## Important Notes
+- The actual .deb file creation requires a Linux environment or WSL
+- You need to sign the package if installing on non-jailbroken devices
+- Make sure all dependencies are correctly specified in control file
+- Test on your target device before distribution
+
+## Current Package Contents
+- Makefile: Build configuration for Theos
+- control: Package metadata
+- Tweak.xm: Main tweak implementation
