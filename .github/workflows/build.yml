@@ -1,0 +1,64 @@
+name: Build WeChat iPad Login Tweak
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Theos
+      run: |
+        # Install dependencies
+        sudo apt-get update
+        sudo apt-get install -y git clang cmake make libclang-dev libxml2-dev libxslt1-dev libssl-dev
+        
+        # Clone Theos
+        git clone --depth 1 https://github.com/theos/theos.git /opt/theos
+        
+        # Set environment variables
+        echo "THEOS=/opt/theos" >> 
+        echo "PATH=/opt/theos/bin:" >> 
+        
+    - name: Setup iOS SDK
+      run: |
+        # Create a basic SDK structure (simplified)
+        mkdir -p /opt/theos/vendor/lib
+        mkdir -p /opt/theos/vendor/include
+        
+    - name: Build .deb package
+      run: |
+        cd tweak
+        make clean
+        make package
+        
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: wechatiPadLogin-package
+        path: |
+          *.deb
+          *.ipa
+          
+    - name: Release
+      if: github.ref == 'refs/heads/master'
+      uses: softprops/action-gh-release@v1
+      with:
+        files: "*.deb"
+        tag_name: 1234567890abcdef
+        release_name: ""Build 1234567890abcdef""
+        body: |
+          Automatically built package for commit 1234567890abcdef
+          
+          This is an automatically generated build from the GitHub Actions workflow.
+          
+          - Built on: 2026-12-07T00:00:00Z
+          - Branch: master
+          - Commit: 1234567890abcdef
