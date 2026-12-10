@@ -1,9 +1,9 @@
 Package: com.cjq6525.wechatipadlogin
 Name: WeChat iPad Login
-Version: 1.0.0
+Version: 1.1.0
 Architecture: iphoneos-arm
-Description: WeChat iPad login tweak for iOS 16.2
+Description: Fake iPad device fingerprint for WeChat iPad UI on iPhone. Supports iPhone 11-18, iOS 15-27.
 Section: Tweaks
 Priority: optional
-Depends: mobilesubstrate, firmware (>= 16.2)
+Depends: mobilesubstrate, firmware (>= 15.0)
 Maintainer: cjq6525

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>title</key>
+    <string>WeChat iPad Login</string>
+    <key>items</key>
+    <array>
+        <dict>
+            <key>type</key>
+            <string>PSGroupSpecifier</string>
+            <key>footerText</key>
+            <string>选择要伪装的 iPad 型号。修改后 respring 生效。</string>
+        </dict>
+        <dict>
+            <key>type</key>
+            <string>PSToggleSwitchSpecifier</string>
+            <key>title</key>
+            <string>启用</string>
+            <key>key</key>
+            <string>enabled</string>
+            <key>defaultValue</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>type</key>
+            <string>PSRadioListSpecifier</string>
+            <key>title</key>
+            <string>iPad 型号</string>
+            <key>key</key>
+            <string>machineIndex</string>
+            <key>defaultValue</key>
+            <integer>0</integer>
+            <key>values</key>
+            <array>
+                <integer>0</integer>
+                <integer>1</integer>
+                <integer>2</integer>
+                <integer>3</integer>
+                <integer>4</integer>
+            </array>
+            <key>labels</key>
+            <array>
+                <string>iPad Pro 13" M4</string>
+                <string>iPad Pro 11" M2</string>
+                <string>iPad Pro 11" M1</string>
+                <string>iPad 10th Gen</string>
+                <string>iPad mini 6</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>
