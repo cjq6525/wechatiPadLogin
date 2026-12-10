@@ -19,33 +19,9 @@ jobs:
         mkdir -p deb_build/DEBIAN
         mkdir -p deb_build/Library/MobileSubstrate/DynamicLibraries
 
-        cat > deb_build/DEBIAN/control << 'EOF'
-Package: com.cjq6525.wechatiPadLogin
-Name: WeChat iPad Login
-Version: 1.0.0
-Architecture: iphoneos-arm
-Description: WeChat iPad login tweak for iOS 16.2
-Section: Tweaks
-Priority: optional
-Depends: mobilesubstrate, firmware (>= 16.2)
-Maintainer: cjq6525
-EOF
+        printf 'Package: com.cjq6525.wechatiPadLogin\nName: WeChat iPad Login\nVersion: 1.0.0\nArchitecture: iphoneos-arm\nDescription: WeChat iPad login tweak for iOS 16.2\nSection: Tweaks\nPriority: optional\nDepends: mobilesubstrate, firmware (>= 16.2)\nMaintainer: cjq6525\n' > deb_build/DEBIAN/control
 
-        cat > deb_build/Library/MobileSubstrate/DynamicLibraries/WeChatiPadLogin.plist << 'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>Filter</key>
-    <dict>
-        <key>Bundlers</key>
-        <array>
-            <string>com.tencent.xin</string>
-        </array>
-    </dict>
-</dict>
-</plist>
-EOF
+        printf '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n    <key>Filter</key>\n    <dict>\n        <key>Bundlers</key>\n        <array>\n            <string>com.tencent.xin</string>\n        </array>\n    </dict>\n</dict>\n</plist>\n' > deb_build/Library/MobileSubstrate/DynamicLibraries/WeChatiPadLogin.plist
 
         dpkg-deb --build deb_build wechatiPadLogin_1.0.0_iphoneos-arm.deb
         ls -la *.deb
