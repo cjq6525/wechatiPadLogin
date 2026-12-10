@@ -12,21 +12,28 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y git clang cmake make libclang-dev libxml2-dev libxslt1-dev libssl-dev wget
 
     - name: Set up Theos
       run: |
-        sudo apt-get update
-        sudo apt-get install -y git clang cmake make libclang-dev libxml2-dev libxslt1-dev libssl-dev
-        git clone --depth 1 https://github.com/theos/theos.git /opt/theos
+        git clone https://github.com/theos/theos.git /opt/theos
         echo "THEOS=/opt/theos" >> $GITHUB_ENV
         echo "PATH=/opt/theos/bin:$PATH" >> $GITHUB_ENV
 
-    - name: Setup iOS SDK
+    - name: Download iOS SDK
       run: |
         mkdir -p /opt/theos/sdks
-        mkdir -p /opt/theos/vendor/lib
-        mkdir -p /opt/theos/vendor/include
+        cd /opt/theos/sdks
+        wget -q https://github.com/theos/sdks/archive/refs/heads/master.tar.gz -O sdk.tar.gz
+        tar xzf sdk.tar.gz
+        mv sdks-master/* . 2>/dev/null || true
+        rm -rf sdks-master sdk.tar.gz
+        ls -la
 
     - name: Build .deb package
       run: |
@@ -49,7 +56,3 @@ jobs:
         release_name: "Build #${{ github.run_number }}"
         body: |
           Automatically built .deb package for commit ${{ github.sha }}
-
-          - Built on: ${{ github.event.repository.updated_at }}
-          - Branch: master
-          - Run: #${{ github.run_number }}
