@@ -26,11 +26,11 @@ jobs:
         echo "THEOS=/opt/theos" >> $GITHUB_ENV
         echo "PATH=/opt/theos/bin:$PATH" >> $GITHUB_ENV
 
-    - name: Download Theos Toolchain (with LFS)
+    - name: Download Theos Toolchain via git LFS
       run: |
-        mkdir -p /opt/theos/toolchain
+        rm -rf /opt/theos/toolchain
+        git clone https://github.com/theos/toolchain.git /opt/theos/toolchain
         cd /opt/theos/toolchain
-        git clone https://github.com/theos/toolchain.git .
         git lfs pull
         test -f linux/iphone/bin/clang && echo "Toolchain OK" || echo "Toolchain MISSING"
 
