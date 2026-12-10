@@ -44,7 +44,6 @@ jobs:
         unzip -q sdks.zip
         mv sdks-master/* . 2>/dev/null || true
         rm -rf sdks-master sdks.zip
-        # Find actual SDK folder and symlink to iPhoneOS16.2.sdk
         ACTUAL_SDK=$(ls -d iPhoneOS*.sdk 2>/dev/null | head -1)
         if [ -n "$ACTUAL_SDK" ] && [ ! -e "iPhoneOS16.2.sdk" ]; then
           ln -s "$ACTUAL_SDK" iPhoneOS16.2.sdk
@@ -57,6 +56,11 @@ jobs:
         cd tweak
         make clean
         make package
+        echo "=== Finding .deb files ==="
+        find /home/runner/work/wechatiPadLogin/wechatiPadLogin -name "*.deb" -type f
+        echo "=== Listing project root ==="
+        ls -la /home/runner/work/wechatiPadLogin/wechatiPadLogin/*.deb 2>/dev/null || echo "not in root"
+        ls -la /home/runner/work/wechatiPadLogin/wechatiPadLogin/tweak/*.deb 2>/dev/null || echo "not in tweak"
 
     - name: Upload artifacts
       uses: actions/upload-artifact@v4
