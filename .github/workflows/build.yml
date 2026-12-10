@@ -51,6 +51,9 @@ jobs:
         echo "Available SDKs:"
         ls -d iPhoneOS*.sdk 2>/dev/null || echo "none found"
 
+    - name: Copy Settings.bundle
+      run: |
+        cp -r tweak/Settings.bundle tweak/Settings.bundle.staging 2>/dev/null || true
     - name: Build .deb package
       run: |
         cd tweak
