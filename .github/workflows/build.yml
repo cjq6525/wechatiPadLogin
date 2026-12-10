@@ -17,7 +17,8 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install -y git clang cmake make libclang-dev libxml2-dev libxslt1-dev libssl-dev wget perl
+        sudo apt-get install -y git clang cmake make libclang-dev libxml2-dev libxslt1-dev libssl-dev wget perl unzip git-lfs
+        git lfs install
 
     - name: Set up Theos
       run: |
@@ -25,26 +26,22 @@ jobs:
         echo "THEOS=/opt/theos" >> $GITHUB_ENV
         echo "PATH=/opt/theos/bin:$PATH" >> $GITHUB_ENV
 
-    - name: Download Theos Toolchain
+    - name: Download Theos Toolchain (with LFS)
       run: |
         mkdir -p /opt/theos/toolchain
         cd /opt/theos/toolchain
-        wget -q https://github.com/theos/toolchain/archive/refs/heads/master.tar.gz -O toolchain.tar.gz
-        tar xzf toolchain.tar.gz
-        mv toolchain-master/* . 2>/dev/null || true
-        rm -rf toolchain-master toolchain.tar.gz
-        ls -la
+        git clone https://github.com/theos/toolchain.git .
+        git lfs pull
         test -f linux/iphone/bin/clang && echo "Toolchain OK" || echo "Toolchain MISSING"
 
     - name: Download iOS SDK
       run: |
         mkdir -p /opt/theos/sdks
         cd /opt/theos/sdks
-        wget -q https://github.com/theos/sdks/archive/refs/heads/master.tar.gz -O sdk.tar.gz
-        tar xzf sdk.tar.gz
+        wget -q https://github.com/theos/sdks/archive/refs/heads/master.zip -O sdk.zip
+        unzip -q sdk.zip
         mv sdks-master/* . 2>/dev/null || true
-        rm -rf sdks-master sdk.tar.gz
-        ls -la
+        rm -rf sdks-master sdk.zip
 
     - name: Build .deb package
       run: |
