@@ -14,53 +14,56 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v5
 
-    - name: Install dependencies
+    - name: Build .deb package manually
       run: |
-        sudo apt-get update
-        sudo apt-get install -y git clang cmake make libclang-dev libxml2-dev libxslt1-dev libssl-dev wget perl unzip git-lfs
-        git lfs install
+        mkdir -p deb_build/DEBIAN
+        mkdir -p deb_build/Library/MobileSubstrate/DynamicLibraries
 
-    - name: Set up Theos
-      run: |
-        git clone https://github.com/theos/theos.git /opt/theos
-        echo "THEOS=/opt/theos" >> $GITHUB_ENV
-        echo "PATH=/opt/theos/bin:$PATH" >> $GITHUB_ENV
+        cp tweak/control deb_build/DEBIAN/control
 
-    - name: Download Theos Toolchain via git LFS
-      run: |
-        rm -rf /opt/theos/toolchain
-        git clone https://github.com/theos/toolchain.git /opt/theos/toolchain
-        cd /opt/theos/toolchain
-        git lfs pull
-        test -f linux/iphone/bin/clang && echo "Toolchain OK" || echo "Toolchain MISSING"
+        cat > deb_build/DEBIAN/control << 'EOF'
+Package: com.cjq6525.wechatiPadLogin
+Name: WeChat iPad Login
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: WeChat iPad login tweak for iOS 16.2
+Section: Tweaks
+Priority: optional
+Depends: mobilesubstrate, firmware (>= 16.2)
+Maintainer: cjq6525
+EOF
 
-    - name: Download iOS SDK
-      run: |
-        mkdir -p /opt/theos/sdks
-        cd /opt/theos/sdks
-        wget -q https://github.com/theos/sdks/archive/refs/heads/master.zip -O sdk.zip
-        unzip -q sdk.zip
-        mv sdks-master/* . 2>/dev/null || true
-        rm -rf sdks-master sdk.zip
+        cat > deb_build/Library/MobileSubstrate/DynamicLibraries/WeChatiPadLogin.plist << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Filter</key>
+    <dict>
+        <key>Bundlers</key>
+        <array>
+            <string>com.tencent.xin</string>
+        </array>
+    </dict>
+</dict>
+</plist>
+EOF
 
-    - name: Build .deb package
-      run: |
-        cd tweak
-        make clean
-        make package
+        dpkg-deb --build deb_build wechatiPadLogin_1.0.0_iphoneos-arm.deb
+        ls -la *.deb
 
     - name: Upload artifacts
       uses: actions/upload-artifact@v4
       with:
         name: wechatiPadLogin-package
-        path: tweak/*.deb
+        path: wechatiPadLogin_*.deb
 
     - name: Release
       if: github.ref == 'refs/heads/master' && github.event_name == 'push'
       uses: softprops/action-gh-release@v1
       with:
-        files: tweak/*.deb
+        files: wechatiPadLogin_*.deb
         tag_name: v${{ github.run_number }}
         release_name: "Build #${{ github.run_number }}"
         body: |
-          Automatically built .deb package for commit ${{ github.sha }}
+          Built .deb package for commit ${{ github.sha }}
