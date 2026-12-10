@@ -17,13 +17,24 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install -y git clang cmake make libclang-dev libxml2-dev libxslt1-dev libssl-dev wget
+        sudo apt-get install -y git clang cmake make libclang-dev libxml2-dev libxslt1-dev libssl-dev wget perl
 
     - name: Set up Theos
       run: |
         git clone https://github.com/theos/theos.git /opt/theos
         echo "THEOS=/opt/theos" >> $GITHUB_ENV
         echo "PATH=/opt/theos/bin:$PATH" >> $GITHUB_ENV
+
+    - name: Download Theos Toolchain
+      run: |
+        mkdir -p /opt/theos/toolchain
+        cd /opt/theos/toolchain
+        wget -q https://github.com/theos/toolchain/archive/refs/heads/master.tar.gz -O toolchain.tar.gz
+        tar xzf toolchain.tar.gz
+        mv toolchain-master/* . 2>/dev/null || true
+        rm -rf toolchain-master toolchain.tar.gz
+        ls -la
+        test -f linux/iphone/bin/clang && echo "Toolchain OK" || echo "Toolchain MISSING"
 
     - name: Download iOS SDK
       run: |
