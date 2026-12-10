@@ -39,14 +39,18 @@ jobs:
     - name: Download iOS SDK
       run: |
         mkdir -p $THEOS/sdks
-        if [ ! -f "$THEOS/sdks/iPhoneOS16.2.sdk/SDKSettings.plist" ]; then
-          cd $THEOS/sdks
-          curl -sL https://github.com/theos/sdks/archive/refs/heads/master.zip -o sdks.zip
-          unzip -q sdks.zip
-          mv sdks-master/* . 2>/dev/null || true
-          rm -rf sdks-master sdks.zip
+        cd $THEOS/sdks
+        curl -sL https://github.com/theos/sdks/archive/refs/heads/master.zip -o sdks.zip
+        unzip -q sdks.zip
+        mv sdks-master/* . 2>/dev/null || true
+        rm -rf sdks-master sdks.zip
+        # Find actual SDK folder and symlink to iPhoneOS16.2.sdk
+        ACTUAL_SDK=$(ls -d iPhoneOS*.sdk 2>/dev/null | head -1)
+        if [ -n "$ACTUAL_SDK" ] && [ ! -e "iPhoneOS16.2.sdk" ]; then
+          ln -s "$ACTUAL_SDK" iPhoneOS16.2.sdk
         fi
-        ls $THEOS/sdks/
+        echo "Available SDKs:"
+        ls -d iPhoneOS*.sdk 2>/dev/null || echo "none found"
 
     - name: Build .deb package
       run: |
