@@ -56,14 +56,9 @@ jobs:
         cd tweak
         make clean
         make package
-        echo "=== Finding .deb files ==="
-        find /home/runner/work/wechatiPadLogin/wechatiPadLogin -name "*.deb" -type f
-        echo "=== Listing project root ==="
-        ls -la /home/runner/work/wechatiPadLogin/wechatiPadLogin/*.deb 2>/dev/null || echo "not in root"
-        ls -la /home/runner/work/wechatiPadLogin/wechatiPadLogin/tweak/*.deb 2>/dev/null || echo "not in tweak"
 
     - name: Upload artifacts
       uses: actions/upload-artifact@v4
       with:
         name: wechatiPadLogin-package
-        path: "*.deb"
+        path: tweak/packages/*.deb
