@@ -36,6 +36,18 @@ jobs:
         fi
         echo "clang: $($THEOS/toolchain/linux/iphone/bin/clang --version 2>&1 | head -1)"
 
+    - name: Download iOS SDK
+      run: |
+        mkdir -p $THEOS/sdks
+        if [ ! -f "$THEOS/sdks/iPhoneOS16.2.sdk/SDKSettings.plist" ]; then
+          cd $THEOS/sdks
+          curl -sL https://github.com/theos/sdks/archive/refs/heads/master.zip -o sdks.zip
+          unzip -q sdks.zip
+          mv sdks-master/* . 2>/dev/null || true
+          rm -rf sdks-master sdks.zip
+        fi
+        ls $THEOS/sdks/
+
     - name: Build .deb package
       run: |
         cd tweak
