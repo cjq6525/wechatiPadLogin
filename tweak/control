@@ -1,11 +1,9 @@
-Package: com.yourcompany.wechatiPadLogin
+Package: com.cjq6525.wechatiPadLogin
 Name: WeChat iPad Login
 Version: 1.0.0
-Architecture: iphoneos-arm64
-Description: A tweak to enable iPad-style login functionality for WeChat on jailbroken iOS devices.
+Architecture: iphoneos-arm
+Description: WeChat iPad login tweak for iOS 16.2
 Section: Tweaks
 Priority: optional
-Depends: firmware (>= 16.2)
-Author: Your Name
-Maintainer: Your Name
-
+Depends: mobilesubstrate, firmware (>= 16.2)
+Maintainer: cjq6525

@@ -14,20 +14,36 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v5
 
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y git clang cmake make libclang-dev libxml2-dev libxslt1-dev libssl-dev wget perl unzip git-lfs xz-utils
+        git lfs install
+
+    - name: Set up Theos
+      run: |
+        if [ ! -d "theos/bin" ]; then
+          git clone --recursive https://github.com/theos/theos.git theos
+        fi
+        echo "THEOS=$(pwd)/theos" >> $GITHUB_ENV
+        echo "PATH=$(pwd)/theos/bin:$PATH" >> $GITHUB_ENV
+
+    - name: Download Toolchain
+      run: |
+        if [ ! -f "$THEOS/toolchain/linux/iphone/bin/clang" ]; then
+          mkdir -p $THEOS/toolchain/linux/iphone
+          curl -sL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJf - -C $THEOS/toolchain/
+        fi
+        echo "clang: $($THEOS/toolchain/linux/iphone/bin/clang --version 2>&1 | head -1)"
+
     - name: Build .deb package
       run: |
-        mkdir -p deb_build/DEBIAN
-        mkdir -p deb_build/Library/MobileSubstrate/DynamicLibraries
-
-        printf 'Package: com.cjq6525.wechatiPadLogin\nName: WeChat iPad Login\nVersion: 1.0.0\nArchitecture: iphoneos-arm\nDescription: WeChat iPad login tweak for iOS 16.2\nSection: Tweaks\nPriority: optional\nDepends: mobilesubstrate, firmware (>= 16.2)\nMaintainer: cjq6525\n' > deb_build/DEBIAN/control
-
-        printf '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n    <key>Filter</key>\n    <dict>\n        <key>Bundlers</key>\n        <array>\n            <string>com.tencent.xin</string>\n        </array>\n    </dict>\n</dict>\n</plist>\n' > deb_build/Library/MobileSubstrate/DynamicLibraries/WeChatiPadLogin.plist
-
-        dpkg-deb --build deb_build wechatiPadLogin_1.0.0_iphoneos-arm.deb
-        ls -la *.deb
+        cd tweak
+        make clean
+        make package
 
     - name: Upload artifacts
       uses: actions/upload-artifact@v4
       with:
         name: wechatiPadLogin-package
-        path: wechatiPadLogin_*.deb
+        path: tweak/*.deb
