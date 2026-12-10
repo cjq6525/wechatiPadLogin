@@ -31,12 +31,9 @@ jobs:
     - name: Download Theos Toolchain
       run: |
         if [ ! -f "theos/toolchain/linux/iphone/bin/clang" ]; then
-          mkdir -p theos/toolchain
+          rm -rf theos/toolchain
+          git clone https://github.com/theos/toolchain.git theos/toolchain
           cd theos/toolchain
-          git init
-          git remote add origin https://github.com/theos/toolchain.git
-          git fetch --depth 1 origin master
-          git checkout master
           git lfs pull
         fi
         test -f theos/toolchain/linux/iphone/bin/clang && echo "Toolchain OK" || echo "Toolchain MISSING"
