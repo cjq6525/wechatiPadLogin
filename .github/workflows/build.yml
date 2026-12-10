@@ -45,8 +45,8 @@ jobs:
         mv sdks-master/* . 2>/dev/null || true
         rm -rf sdks-master sdks.zip
         ACTUAL_SDK=$(ls -d iPhoneOS*.sdk 2>/dev/null | head -1)
-        if [ -n "$ACTUAL_SDK" ] && [ ! -e "iPhoneOS16.2.sdk" ]; then
-          ln -s "$ACTUAL_SDK" iPhoneOS16.2.sdk
+        if [ -n "$ACTUAL_SDK" ] && [ ! -e "iPhoneOS15.0.sdk" ]; then
+          ln -s "$ACTUAL_SDK" iPhoneOS15.0.sdk
         fi
         echo "Available SDKs:"
         ls -d iPhoneOS*.sdk 2>/dev/null || echo "none found"
