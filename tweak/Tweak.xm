@@ -3,7 +3,6 @@
 
 // WeChat iPad Login Tweak
 // Target: iOS 16.2 / Dopamine / arm64
-// Based on public WeChat class-dump headers
 
 %hook WXLoginViewController
 
@@ -11,7 +10,7 @@
     %orig;
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
-        self.view.backgroundColor = [UIColor whiteColor];
+        [(UIView *)[self valueForKey:@"view"] setBackgroundColor:[UIColor whiteColor]];
     }
 }
 
@@ -37,7 +36,10 @@
     %orig;
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
-        self.tableView.rowHeight = 60.0;
+        UITableView *tv = (UITableView *)[self valueForKey:@"tableView"];
+        if ([tv isKindOfClass:[UITableView class]]) {
+            tv.rowHeight = 60.0;
+        }
     }
 }
 
