@@ -31,13 +31,3 @@ jobs:
       with:
         name: wechatiPadLogin-package
         path: wechatiPadLogin_*.deb
-
-    - name: Release
-      if: github.ref == 'refs/heads/master' && github.event_name == 'push'
-      uses: softprops/action-gh-release@v1
-      with:
-        files: wechatiPadLogin_*.deb
-        tag_name: v${{ github.run_number }}
-        release_name: "Build #${{ github.run_number }}"
-        body: |
-          Built .deb package for commit ${{ github.sha }}
